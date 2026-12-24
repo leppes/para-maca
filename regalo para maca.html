@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un regalo para Maca</title>
+<meta name="claude:search" content="Tarjeta de Navidad animada en 3D con un regalo rosado que se abre al tocarlo. Miles de luces escriben un nombre en el cielo y aparece una invitación a comer; quien la recibe elige el día en un calendario y responde por WhatsApp. Paisaje nevado en tonos rosados con pinos, una muñeca en un convertible rosado, corazones y bola de espejos. Christmas card, invitación, gift box.">
+<meta name="theme-color" content="#7b1f50">
+<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Oleo+Script+Swash+Caps:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#5a1238;--hot:#d6246a;--blush:#ffe3ea;--paper:#fff7f8;--script:"Oleo Script Swash Caps","Snell Roundhand","Segoe Script",cursive}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#7b1f50,#e0709a 52%,#ffc4d0 66%,#ffe3ea) fixed;color:#fff;font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--script);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,11vw,60px);text-shadow:0 2px 14px #7b1f50b0}
+h2{font-size:clamp(36px,10vw,46px);color:var(--hot)}
+h2:focus{outline:0}
+p{margin:0}
+button,.btn{font:800 17px/1.2 Nunito,system-ui,sans-serif;min-height:50px;border:0;border-radius:25px;padding:12px 22px;cursor:pointer;color:inherit;background:none;display:flex;align-items:center;justify-content:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+/* Portada */
+#closed{display:none}
+.js #closed{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:100%;height:100%;border-radius:0;padding:clamp(40px,9vh,100px) 20px clamp(26px,3.5vh,60px);text-align:center;color:#fff;font-weight:500}
+#closed:focus-visible{outline-offset:-8px;outline-color:#fff}
+#closed h1 span{display:inline-block;animation:word 1s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*.13s + .3s)}
+@keyframes word{from{opacity:0;transform:translateY(34px) rotate(7deg) scale(.7)}}
+#hint{background:var(--hot);border-radius:25px;padding:13px 26px;font-weight:800;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateY(-7px) scale(1.04)}}
+#closed.go{pointer-events:none}
+#closed.go>*{animation:none;opacity:0;transform:translateY(-20px);transition:.35s}
+@media(max-width:600px){.js #closed{padding-bottom:84px}}
+#flat{width:min(250px,60vw)}
+.gl #flat{display:none}
+
+/* Tarjeta */
+main{position:relative;z-index:3;min-height:100%;display:grid;place-items:center;padding:28px 16px 84px;perspective:1100px;pointer-events:none}
+#tilt{width:min(100%,410px);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;pointer-events:auto}
+.js #tilt:not(.on){display:none}
+#card{position:relative;border-radius:30px;padding:3px;overflow:hidden;overflow:clip;box-shadow:0 26px 50px -14px #7b1f5099;background:#f59ab5}
+#card::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px;background:conic-gradient(#ff8fb1,#fff4e6,#f7b9a8,#ff6d9c,#fff,#ff8fb1,#ffe0c4,#ff6d9c,#ff8fb1);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#paper{position:relative;border-radius:27px;background:linear-gradient(160deg,#fff,var(--paper) 45%,#ffe6ec);color:var(--ink);overflow:hidden;overflow:clip}
+#glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,20%) var(--gy,0%),#ffffffb0,#fff0 45%)}
+.step{position:relative;padding:22px 22px 24px;display:grid;gap:15px;text-align:center}
+.step>*{animation:up .7s cubic-bezier(.2,1,.3,1) both}
+.step>:nth-child(2){animation-delay:.1s}.step>:nth-child(3){animation-delay:.2s}.step>:nth-child(4){animation-delay:.3s}.step>:nth-child(5){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+#doll{width:min(290px,88%);justify-self:center;margin-bottom:-4px}
+#bust{transform-origin:130px 190px;animation:sway 3.4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-2px)}}
+#glint{animation:glint 3s 1.2s ease-in-out infinite both}
+@keyframes glint{0%{transform:translateX(-30px)}40%,100%{transform:translateX(100px)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{from{transform:scale(.35) rotate(-30deg)}}
+.main{position:relative;overflow:hidden;width:100%;background:var(--hot);color:#fff}
+.main::after{content:"";position:absolute;inset:0 auto 0 0;width:60px;background:linear-gradient(90deg,#fff0,#ffffff80,#fff0);animation:shine 3.2s 1s infinite}
+@keyframes shine{0%{transform:translateX(-90px) skewX(-20deg)}45%,100%{transform:translateX(460px) skewX(-20deg)}}
+.main:active,.soft:active{transform:scale(.97)}
+.main:disabled{background:#f7ccd8;color:#8a3d5e;cursor:default}.main:disabled::after{display:none}
+.soft{background:#ffd7e2;width:100%}
+#ask{display:flex;gap:10px;min-height:52px}
+#ask>*{flex:1;padding-inline:22px}
+#no.out{color:var(--ink);position:fixed;z-index:5;width:110px;margin:0;box-shadow:0 8px 22px -6px #7b1f50a0;touch-action:none}
+.text{min-height:44px;justify-self:center;padding:8px 18px}
+#nav{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;font-weight:800}
+#nav button{padding:0;font-size:28px;color:var(--hot)}#nav button:disabled{opacity:.25;cursor:default}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#days span{font-size:14px;font-weight:700;color:#a04a70;padding-bottom:3px}
+#days button{padding:0;min-height:44px;border-radius:14px;font-weight:700}
+#days button:hover:enabled{background-color:#ffd7e2}
+#days button:disabled{color:#d0a3b5;font-weight:500;cursor:default}
+#days button[aria-pressed=true]{color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M24 42C6 29 1 21 1 13 1 5 7 1 13 1c5 0 9 3 11 7 2-4 6-7 11-7 6 0 12 4 12 12 0 8-5 16-23 29Z' fill='%23d6246a'/%3E%3C/svg%3E") center/46px 42px no-repeat;animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg)}}
+#date{display:grid;justify-items:center;line-height:1.1;font-weight:800;font-size:21px}
+#date b{font:700 104px/1 var(--script);color:var(--hot)}
+#note{font-size:15px}
+#sound{position:fixed;right:12px;bottom:12px;z-index:4;background:var(--ink);font-size:15px;min-height:44px;padding:8px 18px}
+html:not(.js) :is(#sound,.need){display:none}
+.js .nojs{display:none}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<button id="closed" aria-label="Maca, tengo algo para ti. Abrir el regalo">
+  <h1><span style="--i:0">Maca,</span> <span style="--i:1">tengo</span> <span style="--i:2">algo</span> <span style="--i:3">para</span> <span style="--i:4">ti</span></h1>
+  <svg id="flat" viewBox="0 0 240 220" aria-hidden="true"><path d="M25 90H215V205Q215 215 205 215H35Q25 215 25 205Z" fill="#f0628f"/><path d="M102 90H138V215H102Z" fill="#fff0ea"/><path d="M120 58C80 0 30 14 46 46C54 62 92 64 120 58C160 0 210 14 194 46C186 62 148 64 120 58Z" fill="#fff0ea"/><rect x="14" y="56" width="212" height="40" rx="9" fill="#ff86aa"/><path d="M102 56H138V96H102Z" fill="#fff"/></svg>
+  <span id="hint">Toca el regalo</span>
+</button>
+
+<main>
+  <div id="tilt"><article id="card"><div id="paper">
+    <div id="glare"></div>
+    <section class="step" id="s1">
+      <svg id="doll" viewBox="18 0 224 212" role="img" aria-label="Una muñeca de pelo negro con polera celeste de Zwork y Lider App, gorro navideño y lentes de corazón">
+        <defs><clipPath id="cut"><path d="M0 0H260V112H230A100 100 0 0 1 30 112H0Z"/></clipPath><linearGradient id="lens" x2="1" y2="1"><stop stop-color="#ff5b9a"/><stop offset="1" stop-color="#b3125a"/></linearGradient><clipPath id="lc"><path transform="translate(113 91) scale(1.02)" d="M0 13C-11 5-15 0-15-6C-15-11-11-14-7-14C-4-14-1-12 0-9C1-12 4-14 7-14C11-14 15-11 15-6C15 0 11 5 0 13Z"/><path transform="translate(147 91) scale(1.02)" d="M0 13C-11 5-15 0-15-6C-15-11-11-14-7-14C-4-14-1-12 0-9C1-12 4-14 7-14C11-14 15-11 15-6C15 0 11 5 0 13Z"/></clipPath></defs>
+        <circle cx="130" cy="112" r="100" fill="#ff9dbf"/><circle cx="130" cy="112" r="80" fill="#ffbdd3"/>
+        <g clip-path="url(#cut)"><g id="bust">
+          <path d="M130 32C82 30 70 68 73 102C75 128 56 140 60 168C64 194 96 196 104 180H156C164 196 196 194 200 168C204 140 185 128 187 102C190 68 178 30 130 32Z" fill="#17111c"/>
+          <path d="M76 196C78 162 106 158 119 150V122H141V150C154 158 182 162 184 196Z" fill="#ffd2b8"/><path d="M119 128Q130 142 141 128V142Q130 150 119 140Z" fill="#f0ae93"/>
+          <path d="M103 150C88 157 68 158 59 170C50 182 44 204 42 226H218C216 204 210 182 201 170C192 158 172 157 157 150Q130 176 103 150Z" fill="#1f9bdc"/>
+          <path d="M73 226C76 206 75 194 71 184M187 226C184 206 185 194 189 184M112 200Q128 206 146 199" fill="none" stroke="#157fba" stroke-width="2" stroke-linecap="round"/><path d="M105 153Q130 177 155 153" fill="none" stroke="#1788c6" stroke-width="5"/>
+          <g id="logos" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(75 174) scale(.78)"><path d="M1 1H20L19 6L9 14H18L17 19H0L1 14L11 6H1Z" fill="#27286b"/><path d="M20 8L23 17L27 10L30 17L34 8" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M34 12A5 5 0 1 1 44 12A5 5 0 1 1 34 12" fill="none" stroke="#27286b" stroke-width="3"/><path d="M34.5 5.5A4.5 4.5 0 0 1 43.5 5.5Z" fill="#fff"/><path d="M36.5 12L41 10.5L45.5 12V17.5L41 19.5L36.5 17.5Z" fill="#fff"/><path d="M36.5 12L41 13.8L45.5 12M41 13.8V19.5" fill="none" stroke="#6fa9d6" stroke-width=".7"/><path d="M50 17.5V9M50 12Q51.5 8.5 55 9M59 17.5V3M65 8.5L59.5 13L65 17.5" fill="none" stroke="#fff" stroke-width="3.4"/></g>
+            <g transform="translate(134 174) scale(.78)"><path d="M4 0H15Q19 0 19 4V15Q19 19 15 19H4Q0 19 0 15V4Q0 0 4 0Z" fill="none" stroke="#a5dcf7" stroke-width=".9"/><path d="M9.5 3V6.5M9.5 12.5V16M3.9 6.2L6.9 8M12.1 11L15.1 12.8M3.9 12.8L6.9 11M12.1 8L15.1 6.2" fill="none" stroke="#ffc220" stroke-width="1.9"/><text x="23" y="14" textLength="47" lengthAdjust="spacingAndGlyphs" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="11.5" fill="#fff">Lider App</text></g>
+          </g>
+          <path d="M97 84C97 112 113 135 130 135C147 135 163 112 163 84C163 60 149 48 130 48C111 48 97 60 97 84Z" fill="#ffdcc6"/>
+          <ellipse cx="107" cy="110" rx="8" ry="5" fill="#ff9fae"/><ellipse cx="153" cy="110" rx="8" ry="5" fill="#ff9fae"/>
+          <path d="M127 103Q130 106 133 103" fill="none" stroke="#e29a80" stroke-width="2" stroke-linecap="round"/>
+          <path d="M116 113Q123 110 130 113Q137 110 144 113Q140 127 130 127Q120 127 116 113Z" fill="#d6246a"/><path d="M120 115Q130 118 140 115Q137 120 130 120Q123 120 120 115Z" fill="#fff"/>
+          <path d="M132 44C98 42 86 64 91 98C94 122 78 128 79 148C81 165 97 163 98 149C98 136 108 124 102 100C116 92 130 76 134 56C139 74 152 88 160 98C154 122 163 136 162 149C163 163 179 165 181 148C182 128 166 122 169 98C174 64 164 44 132 44Z" fill="#241b2c"/>
+          <path d="M87 148C87 128 99 120 96 100M173 148C173 130 160 122 164 104M126 56C118 72 108 82 99 88" fill="none" stroke="#6a5678" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#fff"><ellipse cx="113" cy="90" rx="8" ry="6"/><ellipse cx="147" cy="90" rx="8" ry="6"/></g><g fill="#3a2230"><circle cx="113.5" cy="90" r="4.6"/><circle cx="146.5" cy="90" r="4.6"/></g><g fill="#fff"><circle cx="115" cy="88" r="1.5"/><circle cx="148" cy="88" r="1.5"/></g>
+          <path d="M104 89Q113 79 122 88M156 89Q147 79 138 88" fill="none" stroke="#241b2c" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M126 85Q130 81 134 85M99 83L91 80M161 83L169 80" fill="none" stroke="#8f0f49" stroke-width="3" stroke-linecap="round"/>
+          <g fill="url(#lens)" fill-opacity=".3" stroke="#8f0f49" stroke-width="2.8"><path transform="translate(113 91) scale(1.02)" d="M0 13C-11 5-15 0-15-6C-15-11-11-14-7-14C-4-14-1-12 0-9C1-12 4-14 7-14C11-14 15-11 15-6C15 0 11 5 0 13Z"/><path transform="translate(147 91) scale(1.02)" d="M0 13C-11 5-15 0-15-6C-15-11-11-14-7-14C-4-14-1-12 0-9C1-12 4-14 7-14C11-14 15-11 15-6C15 0 11 5 0 13Z"/></g>
+          <g clip-path="url(#lc)"><path id="glint" d="M84 116L104 70H114L94 116Z" fill="#fff" opacity=".5"/></g>
+          <path d="M90 54C92 16 128 0 160 12C188 22 200 46 203 66C190 52 180 50 170 56Z" fill="#f0478a"/><path d="M160 12C188 22 200 46 203 66C190 52 180 50 170 56C174 38 170 22 160 12Z" fill="#c21f66"/>
+          <path d="M91 44Q130 30 169 44Q179 48 176 57Q173 65 163 62Q130 50 97 62Q87 65 84 57Q81 48 91 44Z" fill="#fff"/>
+          <circle id="pom" cx="203" cy="70" r="11" fill="#fff"/>
+        </g></g>
+        <g fill="#ffb35c"><path class="tw" d="M30 44Q32 56 44 58Q32 60 30 72Q28 60 16 58Q28 56 30 44Z"/><path class="tw" style="animation-delay:-.7s" d="M232 104Q234 113 243 115Q234 117 232 126Q230 117 221 115Q230 113 232 104Z" fill="#ff6fa3"/><path class="tw" style="animation-delay:-1.2s" d="M48 14Q49 21 56 22Q49 23 48 30Q47 23 40 22Q47 21 48 14Z" fill="#ff6fa3"/></g>
+      </svg>
+      <h2 tabindex="-1">Maca, ¿vamos a comer?</h2>
+      <p>¡Feliz Navidad! Tu regalo es una salida a <span class="place">tu lugar favorito</span>. Yo invito y tú eliges el día.</p>
+      <div class="need" id="ask"><button class="main" id="go">Sí</button><button class="soft" id="no">No</button></div>
+      <p class="nojs"><b>Respóndeme por WhatsApp con el día que más te guste.</b></p>
+    </section>
+    <section class="step" id="s2" hidden>
+      <h2 tabindex="-1">¿Qué día te gustaría?</h2>
+      <div>
+        <div id="nav"><button id="prev" aria-label="Mes anterior">‹</button><span id="month" aria-live="polite"></span><button id="next" aria-label="Mes siguiente">›</button></div>
+        <div id="days"></div>
+      </div>
+      <button class="main" id="ok" disabled>Elige un día</button>
+    </section>
+    <section class="step" id="s3" hidden>
+      <h2 tabindex="-1">Nos vemos el</h2>
+      <div id="date"><span id="dw"></span><b id="dn"></b><span id="dm"></span></div>
+      <a class="btn main" id="wa" target="_blank" rel="noopener">Avísame por WhatsApp</a>
+      <button class="soft" id="copy">Copiar mensaje</button>
+      <div><p id="note" role="status"></p><button class="text" id="back" style="margin:auto">Cambiar el día</button></div>
+    </section>
+  </div></article></div>
+</main>
+<button id="sound">Música: sí</button>
+
+<script>
+{
+// ————— Lo que puedes personalizar —————
+const NOMBRE = 'Maca';
+const LUGAR = 'tu lugar favorito';   // ejemplo: 'el Sushi Kai'
+const WHATSAPP = '56986999019';                 // tu número con código de país, solo dígitos. Vacío = ella elige el chat
+
+const $ = id => document.getElementById(id), root = document.documentElement;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { x = clamp((x-a)/(b-a)); return x*x*(3-2*x); };
+document.querySelector('.place').textContent = LUGAR;
+
+// ————— Escena 3D (WebGL, sin librerías) —————
+let scene = null;
+const makeScene = () => {
+  const cv = $('gl'), gl = cv.getContext('webgl', {antialias: true, alpha: false, powerPreference: 'high-performance'});
+  if (!gl) return null;
+  const prog = (vs, fs) => {
+    const p = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, 'precision highp float;' + fs]].forEach(([t, s]) => {
+      const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o));
+      gl.attachShader(p, o);
+    });
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    const u = {}, a = {};
+    for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = gl.getUniformLocation(p, n); }
+    for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) { const n = gl.getActiveAttrib(p, i).name; a[n] = gl.getAttribLocation(p, n); }
+    return {p, u, a};
+  };
+  const noise = `
+    float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    float noi(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+    float fbm(vec2 p){return noi(p)*.5+noi(p*2.1+7.)*.27+noi(p*4.3+3.)*.14;}`;
+
+  // Cielo: velos de luz, estrellas y luna
+  const sky = prog('attribute vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}', noise + `
+    uniform vec2 uR,uMo;uniform float uTime,uHor,uDim;
+    void main(){
+      vec2 uv=gl_FragCoord.xy/uR,p=(gl_FragCoord.xy-.5*uR)/uR.y;float asp=uR.x/uR.y;
+      float h=clamp((uv.y-uHor)/(1.-uHor),0.,1.);
+      vec3 c=mix(vec3(1.,.76,.82),vec3(.91,.44,.62),smoothstep(0.,.42,h));
+      c=mix(c,vec3(.44,.10,.30),smoothstep(.3,1.,h));
+      float w=fbm(p*1.6+vec2(uTime*.05,-uTime*.03));
+      float v=sin(p.x*3.+w*7.+uTime*.16+p.y*5.);
+      float v2=sin(p.x*5.-w*9.-uTime*.12+p.y*3.);
+      c+=vec3(1.,.48,.66)*pow(.5+.5*v,5.)*.30*smoothstep(.15,.6,h);
+      c+=vec3(1.,.72,.62)*pow(.5+.5*v2,8.)*.20*smoothstep(.25,.7,h);
+      vec2 g=p*26.;vec2 id=floor(g);float s=hash(id);
+      vec2 q=fract(g)-.5-(vec2(hash(id+3.),hash(id+9.))-.5)*.6;
+      c+=vec3(1.,.9,.92)*step(.72,s)*smoothstep(.09,0.,length(q))*(.45+.55*sin(uTime*(1.+s*2.)+s*60.))*smoothstep(.35,.8,h);
+      float r=min(.17,.36*asp);vec2 m=p-vec2(uMo.x*.02,uHor-.5+r*.92+uMo.y*.01);float d=length(m);
+      c+=vec3(1.,.62,.70)*.42*exp(-max(d-r,0.)*7.);
+      vec3 mo=mix(vec3(1.,.93,.90),vec3(1.,.77,.82),fbm(m*9./r*.35+4.)*.9+m.x/r*.18);
+      c=mix(c,mo,smoothstep(r+.0025,r-.0025,d));
+      c*=mix(vec3(1.),vec3(.52,.25,.38),uDim);c+=(hash(gl_FragCoord.xy)-.5)/200.;
+      gl_FragColor=vec4(c,1.);}`);
+
+  // Materiales: satén, metal, nieve, luz
+  const mesh = prog(`
+    attribute vec3 aP,aN;uniform mat4 uVP,uM;varying vec3 vW,vN,vL,vO;
+    void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=mat3(uM[0].xyz,uM[1].xyz,uM[2].xyz)*aN;vL=aP;vO=aN;
+      float z=min(w.z,0.);w.y-=z*z*.006;gl_Position=uVP*w;}`, noise + `
+    uniform vec3 uCam,uC;uniform vec4 uS;uniform float uOpen,uDim,uTime,uFar;uniform vec3 uSh[15];uniform sampler2D uTx,uF;
+    varying vec3 vW,vN,vL,vO;
+    vec3 env(vec3 d,float r){
+      vec3 c=mix(vec3(1.,.70,.77),vec3(.62,.20,.42),smoothstep(-.05,.9,d.y));
+      c=mix(c,vec3(1.,.82,.86),smoothstep(0.,-.4,d.y));
+      c+=vec3(1.,.95,.93)*pow(max(dot(d,normalize(vec3(-.55,.65,.6))),0.),mix(70.,7.,r))*mix(1.7,.6,r);
+      c+=vec3(1.,.82,.80)*smoothstep(.22+r*.3,.05,abs(d.x-.62))*smoothstep(-.1,.35,d.y)*.55;
+      return c;}
+    float heart(vec2 p){p.x=abs(p.x);p.y+=.55;if(p.y+p.x>1.)return length(p-vec2(.25,.75))-.3536;
+      return sqrt(min(dot(p-vec2(0.,1.),p-vec2(0.,1.)),dot(p-.5*max(p.x+p.y,0.),p-.5*max(p.x+p.y,0.))))*sign(p.x-p.y);}
+    void main(){
+      vec3 V=normalize(uCam-vW),N=normalize(vN);if(dot(N,V)<0.)N=-N;
+      vec3 b=uC;float metal=uS.x,rough=uS.y,k=uS.w;
+      if(k>5.5&&k<6.5){float a=1.-vL.y;gl_FragColor=vec4(vec3(1.,.72,.74)*a*a*pow(abs(dot(N,V)),1.6)*uOpen*.55,1.);return;}
+      if(k>1.5&&k<2.5){vec4 t=texture2D(uTx,vec2(vL.x+.5,.5-vL.y));if(t.a<.5)discard;b=t.rgb/t.a;}
+      if(k>7.5&&vO.z>0.){vec4 t=texture2D(uF,vec2(k>8.5?.75+(k-10.)*vO.x*.25:vO.x*.25+.25,.5-vO.y*.5));b=mix(b,t.rgb/max(t.a,.01),t.a*smoothstep(.1,.35,vO.z));}
+      if(k>.5&&k<1.5){
+        vec3 o=abs(vO);vec2 q=o.x>.7?vL.zy:o.y>.7?vL.xz:vL.xy;q*=4.6;q.x+=.5*mod(floor(q.y),2.);
+        float h=smoothstep(.05,-.02,heart((fract(q)-.5)/.42))*smoothstep(.93,.99,max(o.x,max(o.y,o.z)));
+        b=mix(b,vec3(1.,.80,.74),h);metal=mix(metal,.85,h);rough=mix(rough,.2,h);}
+      if(k>2.5&&k<3.5){float an=atan(vL.z,vL.x),fr=fract((vL.y-.22)/.5);if(vL.y>1.72)fr=(vL.y-1.72)/.72;float s=smoothstep(-.03,.03,fr-.52-.13*sin(an*9.+floor(vL.y*2.)*2.)-.05*sin(an*4.));b=mix(b,vec3(1.,.95,.96),s);}
+      float gl=0.;if(k>6.5&&k<7.5){vec2 g=vec2(atan(vO.z,vO.x)*3.5,asin(clamp(vO.y,-1.,1.))*6.);vec2 id=floor(g),e=abs(fract(g)-.5);
+        N=normalize(N+(vec3(hash(id+1.),hash(id+5.),hash(id+9.))-.5)*.9);b*=1.-.45*smoothstep(.40,.48,max(e.x,e.y));gl=pow(.5+.5*sin(uTime*2.2+hash(id)*50.),14.);}
+      vec3 L=normalize(vec3(-.55,.75,.55));float wr=.5+.5*dot(N,L),nv=max(dot(N,V),0.);vec3 col;
+      if(k>3.5&&k<4.5){
+        float n=fbm(vW.xz*.9);b=mix(vec3(1.,.80,.86),vec3(1.,.93,.95),n*1.1);
+        float sh=1.;for(int i=0;i<15;i++){vec3 s=uSh[i];vec2 e=(vW.xz-s.xy-vec2(s.z*.35,-s.z*.2))/max(s.z,.001);sh*=1.-.52*exp(-dot(e,e)*1.5)*step(.001,s.z);}
+        col=b*mix(vec3(.80,.36,.55),vec3(1.),sh);
+        float g=hash(floor(vW.xz*70.));col+=step(.985,g)*pow(.5+.5*sin(uTime*2.+g*900.),6.)*.5;
+        col+=vec3(1.,.55,.58)*uOpen*.55*exp(-dot(vW.xz,vW.xz)*.35);
+      }else{
+        col=b*mix(vec3(.60,.30,.46),vec3(1.06,1.,.99),pow(wr,1.25));
+        col+=b*vec3(1.,.70,.78)*max(-N.y,0.)*.35;
+        vec3 R=env(reflect(-V,N),rough);float F=mix(.05,.75,metal)+(1.-metal)*.55*pow(1.-nv,4.);
+        col=mix(col,mix(vec3(1.),b,metal)*R,F*(1.-rough*.55));
+        col+=vec3(1.,.62,.76)*pow(1.-nv,3.)*.22;
+        vec3 q=vec3(0.,1.7,0.)-vW;float d=dot(q,q);col+=b*vec3(1.,.72,.68)*uOpen*max(dot(N,normalize(q)),0.)*1.6/(1.+d*.9);
+      }
+      col+=gl*.7;col=mix(col,uC*1.25,uS.z);
+      col*=mix(mix(vec3(1.),vec3(.52,.25,.38),uDim),vec3(1.),uS.z);
+      float f=smoothstep(1.,17.,length(vW-uCam)-uFar);col=mix(col,vec3(1.,.76,.82)*mix(vec3(1.),vec3(.52,.25,.38),uDim),f*.96);
+      gl_FragColor=vec4(col,1.);}`);
+
+  const dotFS = 'varying vec4 vC;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.0,d);gl_FragColor=vec4(vC.rgb,vC.a*(a*a*.7+smoothstep(.45,.2,d)*.6));}';
+  const snow = prog(`attribute vec4 aS;uniform mat4 uVP;uniform float uTime,uPx;varying vec4 vC;
+    void main(){float y=mod(aS.y*7.-uTime*(.22+aS.w*.3),7.)-.4;
+      vec3 p=vec3((aS.x-.5)*11.+sin(uTime*.6+aS.w*30.)*.25,y,mix(-7.,4.5,aS.z));gl_Position=uVP*vec4(p,1.);
+      gl_PointSize=uPx*(.028+.05*aS.w*aS.w)/gl_Position.w;vC=vec4(1.,.95,.97,.85);}`, dotFS);
+  const magic = prog(`attribute vec4 aS;attribute vec2 aT;uniform float uT,uPx,uA;uniform vec2 uO;varying vec4 vC;
+    void main(){float d=aS.x*.75,e=clamp((uT-d)/1.45,0.,1.);e=e*e*(3.-2.*e);
+      float k=sin(e*3.1416),an=aS.y*6.283+e*8.;
+      vec2 p=mix(uO+(aS.yz-.5)*vec2(.16,.03),aT,e);
+      p.x+=cos(an)*k*(.2+.38*aS.z)*min(1.,.75/uA);p.y+=sin(an)*k*.12+k*aS.w*.35;
+      p+=vec2(sin(uT*2.+aS.y*50.),cos(uT*2.3+aS.z*50.))*.0018*e;
+      float o=max(uT-3.-aS.w*.45,0.);
+      p+=vec2(sin(aS.y*40.+o*2.)*.35,.22*aS.z-o*.42)*o;
+      gl_Position=vec4(p,0.,1.);
+      float tw=.7+.3*sin(uT*7.+aS.x*90.);
+      gl_PointSize=uPx*(2.1+pow(aS.w,6.)*7.)*(1.+sin(an)*k*.6)*tw;
+      vec3 c=aS.z<.5?vec3(1.,.96,.95):aS.z<.8?vec3(1.,.70,.80):vec3(1.,.86,.66);
+      vC=vec4(c,smoothstep(0.,.12,uT-d)*(1.-smoothstep(.15,1.5,o)));}`, dotFS);
+
+  // Geometría
+  const buf = (data, t = gl.ARRAY_BUFFER, use = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, data, use); return b; };
+  const grid = (nu, nv, at) => {            // at(u,v) -> [x,y,z,nx,ny,nz]
+    const v = [], ix = [];
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) v.push(...at(i/nu, j/nv, i, j));
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j*(nu+1)+i, b = a+nu+1; ix.push(a,b,a+1, a+1,b,b+1); }
+    return {v, ix};
+  };
+  const up = g => ({b: buf(new Float32Array(g.v)), i: buf(new Uint16Array(g.ix), gl.ELEMENT_ARRAY_BUFFER), n: g.ix.length});
+  const unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x/l); };
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const surf = (nu, nv, f) => up(grid(nu, nv, (u, v) => {
+    const e = .002, U = clamp(u, .004, .996), Vv = clamp(v, .004, .996);
+    const d = (a, b) => a.map((x, i) => x-b[i]);
+    return [...f(u, v), ...unit(cross(d(f(U+e,Vv), f(U-e,Vv)), d(f(U,Vv+e), f(U,Vv-e))))];
+  }));
+  const rbox = (w, h, d, r) => {
+    const H = [w/2, h/2, d/2], K = 5, all = {v: [], ix: []};
+    for (let ax = 0; ax < 3; ax++) for (const s of [-1, 1]) {
+      const a = (ax+1)%3, b = (ax+2)%3, line = (i, q) => i <= K ? -q+r*i/K : q-r+r*(i-K-1)/K;
+      const g = grid(2*K+1, 2*K+1, (u, v, i, j) => {
+        const p = []; p[ax] = s*H[ax]; p[a] = line(i, H[a]); p[b] = line(j, H[b]);
+        const c = p.map((x, k) => clamp(x, -H[k]+r, H[k]-r)), n = unit(p.map((x, k) => x-c[k]));
+        return [...c.map((x, k) => x+n[k]*r), ...n];
+      });
+      const o = all.v.length/6; all.v.push(...g.v); all.ix.push(...g.ix.map(x => x+o));
+    }
+    return up(all);
+  };
+  const P = Math.PI;
+  const lathe = (n, m, f) => surf(n, m, (u, v) => { const [r, y] = f(v); return [Math.cos(u*2*P)*r, y, Math.sin(u*2*P)*r]; });
+  const G = {
+    base: rbox(1.5, 1.1, 1.5, .05), lid: rbox(1.66, .34, 1.66, .06), band: rbox(.36, 1.11, 1.53, .02), lband: rbox(.37, .37, 1.69, .06),
+    light: rbox(1.38, .02, 1.38, .01), ball: lathe(28, 18, v => [Math.sin(v*P), Math.cos(v*P)]),
+    loop: surf(30, 5, (u, v) => { const s = Math.sin(u*P); return [s, -.34*Math.sin(2*u*P)*(1+.1*s), (v-.5)*.5*(.35+.65*s)]; }),
+    heart: surf(44, 14, (u, v) => { const t = u*2*P, s = Math.sin(v*P)**.8; return [Math.sin(t)**3*s, (13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16*s, .48*Math.cos(v*P)]; }),
+    tree: lathe(28, 60, v => { const k = Math.min(v*4, 3.999), i = Math.floor(k), f = k-i, R = .82-i*.17; return [f < .12 ? R*(.5+4.2*f) : R*(1-(f-.12)/.88*(i === 3 ? 1 : .62))*1.004, .22+i*.5+(f < .12 ? -.02 : (f-.12)*.72)]; }),
+    ring: surf(28, 12, (u, v) => { const a = u*2*P, b = v*2*P, q = .76+.24*Math.cos(b); return [Math.cos(a)*q, Math.sin(a)*q, .24*Math.sin(b)]; }),
+    arch: surf(24, 8, (u, v) => { const a = u*P, b = v*2*P, q = 1+.07*Math.cos(b); return [.07*Math.sin(b), Math.sin(a)*q, Math.cos(a)*q]; }),
+    hat: lathe(20, 8, v => [1-v, v]),
+    car: surf(40, 40, (u, v) => {
+      const X = (v-.5)*2, a = u*2*P, e = Math.sqrt(Math.max(1-Math.abs(X)**6, 0)), se = x => Math.sign(x)*Math.abs(x)**.6;
+      const top = .5-.08*smooth(.25, 1, X)+.07*smooth(-.5, -1, X), h = (top-.13)/2;
+      return [X*1.12, .13+h+h*e**.6*se(Math.sin(a)), .42*e**.6*(1-.1*X*X)*se(Math.cos(a))];
+    }),
+    trunk: lathe(12, 2, v => [.11, v*.4]), cone: lathe(32, 10, v => [.55+v*1.5, v]),
+    ground: surf(50, 50, (u, v) => { const x = (u-.5)*44, z = 6-v*44; return [x, .5*Math.sin(x*.5+1)*Math.sin(z*.4)*smooth(3, 9, Math.hypot(x, z)), z]; }),
+    tag: up({v: [-.5,-.5,0,0,0,1, .5,-.5,0,0,0,1, -.5,.5,0,0,0,1, .5,.5,0,0,0,1], ix: [0,1,2,2,1,3]})
+  };
+  const quad = buf(new Float32Array([-1,-1,3,-1,-1,3]));
+  const rnd = n => new Float32Array(Array.from({length: n}, Math.random));
+  const SN = 260, MN = 4200, snowB = buf(rnd(SN*4)), magB = buf(rnd(MN*4)), tgtB = buf(new Float32Array(MN*2), gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
+
+  // Etiqueta con su nombre
+  const tex = gl.createTexture();
+  const tag = () => {
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 512; c.height = 256;
+    x.fillStyle = '#fff6f3'; x.beginPath(); x.moveTo(30,8); x.lineTo(410,8); x.lineTo(504,128); x.lineTo(410,248); x.lineTo(30,248); x.quadraticCurveTo(8,248,8,226); x.lineTo(8,30); x.quadraticCurveTo(8,8,30,8); x.fill();
+    x.strokeStyle = '#f08fad'; x.lineWidth = 6; x.stroke();
+    x.fillStyle = '#b01c57'; x.beginPath(); x.arc(440,128,15,0,7); x.fill();
+    x.textAlign = 'center'; x.font = '800 50px Nunito,sans-serif'; x.fillText('Para', 212, 82);
+    x.font = '700 118px "Oleo Script Swash Caps",cursive'; x.fillText(NOMBRE, 212, 196, 350);
+    gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  };
+  tag();
+  if (document.fonts) Promise.all([document.fonts.load('700 40px "Oleo Script Swash Caps"', NOMBRE), document.fonts.load('800 40px Nunito')]).then(() => { tag(); }, () => {});
+
+  // Carita (mejillas, nariz y sonrisa) y, al lado, los logos de la polera
+  {
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 512; c.height = 256;
+    for (const m of [58,198]) { const g = x.createRadialGradient(m,158,2,m,158,26); g.addColorStop(0,'#ff7f9ce0'); g.addColorStop(1,'#ff7f9c00'); x.fillStyle = g; x.fillRect(m-30,128,60,60); }
+    x.lineCap = 'round'; x.strokeStyle = '#d98468'; x.lineWidth = 5; x.beginPath(); x.moveTo(121,154); x.quadraticCurveTo(128,161,135,154); x.stroke();
+    x.fillStyle = '#d6246a'; x.beginPath(); x.moveTo(90,176); x.quadraticCurveTo(112,170,128,176); x.quadraticCurveTo(144,170,166,176); x.quadraticCurveTo(156,214,128,214); x.quadraticCurveTo(100,214,90,176); x.fill();
+    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(99,180); x.quadraticCurveTo(128,186,157,180); x.quadraticCurveTo(148,199,128,199); x.quadraticCurveTo(108,199,99,180); x.fill();
+    [...$('logos').children].forEach((g, i) => { x.setTransform(1.15, 0, 0, 1.5, 296+i*92, 84); for (const p of g.children) {
+      const a = k => p.getAttribute(k), d = a('d') && new Path2D(a('d')); x.lineWidth = a('stroke-width'); x.strokeStyle = a('stroke'); x.fillStyle = a('fill');
+      if (!d) { x.textAlign = 'left'; x.font = '800 11px Nunito,sans-serif'; x.fillText(p.textContent, 23, 14, 47); } else if (a('stroke')) x.stroke(d); else x.fill(d);
+    } });
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0);
+  }
+
+  // Matrices
+  const mul = (...ms) => ms.reduce((a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c*4+r] += a[k*4+r]*b[c*4+k]; return o; });
+  const T = (x, y, z) => [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1], S = (x, y = x, z = x) => [x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1];
+  const RX = a => { const c = Math.cos(a), s = Math.sin(a); return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]; };
+  const RY = a => { const c = Math.cos(a), s = Math.sin(a); return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]; };
+  const RZ = a => { const c = Math.cos(a), s = Math.sin(a); return [c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]; };
+  const look = (e, t) => { const z = unit(e.map((x, i) => x-t[i])), x = unit(cross([0,1,0], z)), y = cross(z, x), d = a => -(a[0]*e[0]+a[1]*e[1]+a[2]*e[2]); return [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, d(x),d(y),d(z),1]; };
+
+  // Decorado
+  const trees = [[-1.75,-2.5,1.05,0],[1.85,-2.7,1.2,1],[-2.9,-4.4,1.5,2],[3.1,-4.6,1.35,0],[-.95,-6.5,1.1,1],[1.1,-7,1.2,2],[-4.3,-3,1.4,1],[4.5,-2.8,1.55,2],[-5.7,-5.5,1.7,0],[6,-5.8,1.6,1]];
+  const pinks = [[.93,.42,.60],[.98,.60,.72],[.80,.27,.48]];
+  const balls = [[-1.18,.27,1.0,.27,[1,.80,.88],7],[1.22,.21,1.0,.21,[1,.80,.74]],[-.72,.12,1.22,.12,[1,.88,.86]],[-2.3,.3,-.4,.3,[1,.82,.80]],[2.4,.34,-.3,.34,[.93,.36,.57]]];
+  const hearts = [[-1.25,2.55,-.6,.17,0],[1.3,2.35,-.3,.13,2],[-1.05,1.75,.5,.085,4],[1.15,1.55,.7,.075,1],[-2.7,2.3,-1,.2,3],[2.8,2.6,-1.2,.19,5]];
+  const shadows = new Float32Array(45); [[0,0,1.25], ...balls.map(b => [b[0],b[2],b[3]*1.25]), [.95,1.12,.16], ...trees.slice(0,7).map(t => [t[0],t[1],t[2]*.85])].forEach((s, i) => shadows.set(s, i*3));
+
+  let W = 0, H = 0, q = Math.min(devicePixelRatio || 1, 2), vp, opened = -1, mag = -1, origin = [0,-.3], mx = 0, my = 0, tx = 0, ty = 0, lift = 0, time = 0, last = 0, prev = 0, slow = 0;
+  const size = () => { W = innerWidth; H = innerHeight; cv.width = W*q; cv.height = H*q; };
+  const attr = (loc, n, stride, off) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, stride, off); };
+  let bound = null;
+  const draw = (g, m, c, metal = 0, rough = .5, emit = 0, kind = 0) => {
+    const {u, a} = mesh;
+    if (bound !== g) { gl.bindBuffer(gl.ARRAY_BUFFER, g.b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.i); attr(a.aP, 3, 24, 0); attr(a.aN, 3, 24, 12); bound = g; }
+    gl.uniformMatrix4fv(u.uM, false, m); gl.uniform3fv(u.uC, c); gl.uniform4f(u.uS, metal, rough, emit, kind);
+    gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0);
+  };
+  const pink = [.95,.40,.60], satin = [1,.86,.78];
+
+  // Convertible rosado con la muñeca al volante
+  const Z = 1.72, skin = [1,.80,.68], pelo = [.055,.035,.07], tela = [.10,.58,.88], rose = [.90,.16,.44], marco = [.52,.04,.26], white = [1,.95,.96];
+  let cx = 0, dir = 1, show = false;
+  const drive = t => {
+    const n = Math.floor((t-3)/9.5), k = (t-3-n*9.5)/6.5, s = k*2-1; show = t > 3 && k < 1;
+    dir = n%2 ? -1 : 1; cx = dir*Math.sign(s)*Math.abs(s)**1.7*6.5;
+    shadows.set(show ? [cx, Z, .7] : [0,0,0], 42);
+  };
+  const ride = t => {
+    // labial gigante
+    const l = T(.95,0,1.12); draw(G.trunk, mul(l, S(1.25,.55,1.25)), rose, .3, .15); draw(G.trunk, mul(l, S(1,.95,1)), [1,.78,.55], .9, .12); draw(G.ball, mul(l, T(0,.40,0), RZ(.25), S(.09,.17,.09)), rose, .05, .12);
+    if (!show) return;
+    const m = mul(T(cx, Math.abs(Math.sin(t*9))*.012, Z), S(dir*.9, .9, .9), RZ(Math.sin(t*9)*.006)), paint = [1,.36,.62];
+    const at = (g, a, ...rest) => draw(g, mul(m, ...a), ...rest);
+    at(G.car, [S(1)], paint, .3, .08);
+    for (const x of [-.68,.68]) for (const z of [-1,1]) {
+      at(G.ball, [T(x,.32,z*.33), S(.31,.19,.12)], paint, .3, .08);
+      const w = [T(x,.18,z*.43), RZ(-dir*cx/.21)];
+      at(G.ring, [...w, S(.19,.19,.2)], [.36,.07,.22], 0, .5); at(G.ball, [...w, S(.125,.125,.03)], white, .4, .15); at(G.heart, [...w, T(0,0,z*.03), S(.075)], rose, .3, .15);
+    }
+    at(G.band, [T(0,.25,0), S(2.7,.05,.565)], white, .7, .1);
+    at(G.lid, [T(1.08,.22,0), S(.06,.22,.42)], white, .8, .1); at(G.lid, [T(-1.08,.24,0), S(.06,.22,.42)], white, .8, .1);
+    for (const z of [-.24,.24]) { at(G.ball, [T(1.03,.36,z), S(.06,.075,.075)], [1,.93,.80], 0, .1, .8); at(G.ball, [T(-1.05,.42,z), S(.04,.05,.07)], [1,.25,.40], 0, .1, .7); }
+    at(G.lid, [T(-.16,.485,0), S(.62,.16,.40)], [.62,.12,.34], 0, .7);
+    at(G.lid, [T(-.55,.60,0), RZ(.15), S(.07,.85,.39)], white, 0, .5);
+    at(G.arch, [T(.36,.47,0), RZ(.4), S(1,.30,.35)], white, .7, .1);
+    at(G.ring, [T(.17,.60,.12), RZ(.5), RY(P/2), S(.09)], white, .2, .3);
+    // regalito atrás
+    const b = [T(-.80,.60,0), RY(.3), S(.17)]; at(G.base, b, [1,.86,.90], .1, .3); at(G.band, b, rose, .2, .3); for (const y of [0,1.6,3.1,4.6]) at(G.loop, [...b, T(0,.55,0), RY(y), RZ(.6), S(.75)], rose, .2, .3);
+    // muñeca
+    const d = [T(-.2,.50,.08), RZ(Math.sin(t*2.6)*.05), S(1.75)], hair = Math.sin(t*5)*.03;
+    at(G.ball, [...d, T(0,.07,0), S(.098,.15,.07)], tela, 0, .8, 0, 10+dir); at(G.ball, [...d, T(0,.22,0), S(.03,.06,.03)], skin, 0, .6);
+    at(G.ball, [...d, T(-.01,.35,-.045), S(.155,.165,.12)], pelo, .12, .3);
+    at(G.ball, [...d, T(-.13-hair,.23,-.02), RZ(-.25-hair*4), S(.065,.17,.07)], pelo, .12, .3); at(G.ball, [...d, T(.115-hair*.5,.24,-.03), RZ(.12-hair*3), S(.05,.15,.06)], pelo, .12, .3);
+    at(G.ball, [...d, T(0,.345,.01), S(.112,.13,.105)], [1,.84,.74], 0, .95, 0, 8);
+    at(G.ball, [...d, T(0,.395,-.028), S(.128,.115,.118)], pelo, .12, .3);
+    for (const x of [-.052,.052]) {
+      at(G.heart, [...d, T(x,.362,.108), S(.050,.048,.02)], marco, .2, .25); at(G.heart, [...d, T(x,.363,.114), S(.038,.036,.022)], [1,.80,.87], .1, .08);
+      at(G.ball, [...d, T(x*.96,.362,.124), S(.011,.015,.006)], pelo, 0, .2); at(G.ball, [...d, T(x*2.1,.372,.055), S(.007,.007,.06)], marco, .2, .25);
+    }
+    at(G.ball, [...d, T(0,.374,.114), S(.02,.007,.007)], marco, .2, .25);
+    at(G.hat, [...d, T(0,.455,-.005), RZ(.35), S(.115,.24,.115)], [1,.30,.58], 0, .7); at(G.ring, [...d, T(0,.455,0), RZ(.1), RX(P/2), S(.135,.13,.11)], white, 0, .9); at(G.ball, [...d, T(-.085,.68,0), S(.04)], white, 0, .9);
+    const arm = [...d, T(.075,.17,.03), RZ(-.55+Math.sin(t*7)*.38)];
+    at(G.ball, [...arm, T(0,.11,0), S(.024,.13,.024)], skin, 0, .6); at(G.ball, [...arm, T(0,.25,0), S(.034,.042,.022)], skin, 0, .6); at(G.ball, [...arm, T(0,.03,0), S(.037,.065,.037)], tela, 0, .8);
+    at(G.ball, [...d, T(-.105,.07,.06), RZ(-.35), S(.024,.10,.024)], skin, 0, .6); at(G.ball, [...d, T(-.09,.13,.045), RZ(-.45), S(.037,.06,.037)], tela, 0, .8);
+    // estela de corazones
+    for (let i = 0; i < 6; i++) { const f = (t*.9+i/6)%1; at(G.heart, [T(-1.15-f*1.5, .3+f*.75+Math.sin(f*7+i)*.08, Math.sin(i*2)*.15), RY(t*2+i), S(.13*Math.sin(f*P))], i%2 ? rose : [1,.62,.78], .3, .1); }
+  };
+
+  function frame(now) {
+    const dt = clamp((now-last)/1000, 0, .05);
+    if (last && now-last < 200) { slow += now-last > 26 ? 1 : -.5; slow = Math.max(slow, 0); if (slow > 45 && q > .9) { q *= .78; slow = 0; size(); } }
+    last = now; time += dt; const t = time+2;
+    const real = clamp((now-prev)/1000, 0, 1); prev = now; if (opened >= 0) opened += real; if (mag >= 0) mag += real;
+    tx += (mx-tx)*Math.min(1, dt*4); ty += (my-ty)*Math.min(1, dt*4);
+    lift += ((scene?.card ? 1 : 0)-lift)*Math.min(1, dt*2.2);
+    const asp = W/H, fov = .61, tf = Math.tan(fov/2), intro = 1-(1-clamp(time/2.4))**3;
+    const dist = Math.max(8.2, 3.15/(2*tf*asp)) + (1-intro)*7, on = opened < 0 ? 0 : smooth(.4, .9, opened), dim = mag < 0 ? 0 : smooth(0,.6,mag)*(1-smooth(3.1,4.3,mag));
+    const ey = 2.95+ty*.35+(1-intro)*1.5, ly = (asp > 1 ? 1.5 : 1.72)+lift*(asp > 1 ? .3 : .55), cam = [Math.sin(tx*.16)*dist, ey, Math.cos(tx*.16)*dist];
+    const f = 1/tf, proj = [f/asp,0,0,0, 0,f,0,0, 0,0,-(80.2)/(79.8),-1, 0,0,-2*80*.2/79.8,0];
+    vp = mul(proj, look(cam, [0, ly, 0]));
+    const hor = .5+.5*Math.tan(-.172-Math.atan2(ly-ey, dist))/tf;
+
+    gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); bound = null;
+    gl.useProgram(sky.p); gl.bindBuffer(gl.ARRAY_BUFFER, quad); attr(sky.a.aP, 2, 0, 0);
+    gl.uniform2f(sky.u.uR, cv.width, cv.height); gl.uniform2f(sky.u.uMo, -tx, -ty); gl.uniform1f(sky.u.uTime, t); gl.uniform1f(sky.u.uHor, hor); gl.uniform1f(sky.u.uDim, dim);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    gl.enable(gl.DEPTH_TEST); gl.useProgram(mesh.p); const u = mesh.u;
+    gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniform3fv(u.uCam, cam); gl.uniform1f(u.uOpen, on*(.9+.1*Math.sin(t*5))); gl.uniform1f(u.uDim, dim); gl.uniform1f(u.uTime, t); gl.uniform1f(u.uFar, dist); gl.uniform3fv(u.uSh, shadows); gl.uniform1i(u.uTx, 0); gl.uniform1i(u.uF, 1);
+    drive(t); gl.uniform3fv(u.uSh, shadows);
+    draw(G.ground, T(0,0,0), [1,.9,.92], 0, 1, 0, 4);
+    trees.forEach(([x,z,s,c], i) => {
+      const m = mul(T(x,0,z), RZ(Math.sin(t*.9+i*2)*.012), S(s));
+      draw(G.trunk, m, [.55,.22,.33]); draw(G.tree, m, pinks[c], 0, .7, 0, 3);
+      if (z > -5) for (let j = 0; j < 9; j++) { const l = j%3, a = j*2.4+i, r = (.76-l*.17); draw(G.ball, mul(m, T(Math.cos(a)*r, .32+l*.5, Math.sin(a)*r), S(.05)), j%2 ? [1,.92,.80] : [1,.62,.74], .3, .2, .55+.45*Math.sin(t*2.4+j*1.9+i)); }
+      draw(G.heart, mul(m, T(0,2.27,0), RY(t*.8+i), S(.15)), [1,.82,.72], .8, .15);
+    });
+    for (const [x,y,z,s,c,k] of balls) { draw(G.ball, mul(T(x,y,z), k ? RY(t*.5) : S(1), S(s)), c, k ? .9 : .55, .06, 0, k); draw(G.trunk, mul(T(x,y+s*.9,z), S(s*1.5, s*.6, s*1.5)), [1,.80,.70], .9, .2); }
+    for (const [x,y,z,s,p] of hearts) draw(G.heart, mul(T(x, y+Math.sin(t*1.1+p)*.12, z), RY(Math.sin(t*.7+p)*.7), RZ(Math.sin(t+p)*.12), S(s)), [.95,.25,.50], .3, .08);
+
+    // Regalo: respira, salta y luego se abre
+    let hop = 0, sq = 0;
+    if (opened < 0) { const h = (t%3.4)/.75; if (h < 1) { hop = Math.sin(h*P)*.2; sq = -Math.cos(h*2*P)*.07*Math.sin(h*P); } }
+    else if (opened < .45) sq = -.2*Math.sin(opened/.45*P*.5)+Math.sin(opened*60)*.012;
+    else sq = .22*Math.exp(-(opened-.45)*5)*Math.cos((opened-.45)*17);
+    const g = mul(T(0,hop,0), RY(-.5+Math.sin(t*.55)*.12+tx*.22+(opened > 0 && opened < .45 ? Math.sin(opened*55)*.05 : 0)), S(1-sq*.5, 1+sq, 1-sq*.5));
+    ride(t);
+    const base = mul(g, T(0,.55,0));
+    draw(G.base, base, pink, .12, .3, 0, 1); draw(G.band, base, satin, .25, .3); draw(G.band, mul(base, RY(P/2)), satin, .25, .3);
+    draw(G.tag, mul(g, T(-.36,.56,.80), RZ(.13+Math.sin(t*1.3)*.03), S(.74,.37,1)), [1,1,1], 0, .9, 0, 2);
+    if (on > 0) draw(G.light, mul(g, T(0,1.105,0)), [1,.80,.76], 0, 1, 1);
+    const o = Math.max(opened-.45, 0);
+    if (o < 1.6) {
+      const l = mul(g, T(o*1.1, 1.22+(hop ? hop*.18 : 0)+7*o-o*o*1.2, -o*.6), RZ(-o*3.2+hop*.12), RX(o*2.2));
+      draw(G.lid, l, [.98,.48,.66], .12, .28, 0, 1); draw(G.lband, l, satin, .25, .3); draw(G.lband, mul(l, RY(P/2)), satin, .25, .3);
+      const bow = mul(l, T(0,.19,0));
+      for (const [n,tilt,s,off] of [[6,.22,.66,.2],[5,.72,.55,.6],[3,1.18,.44,0]]) for (let i = 0; i < n; i++) draw(G.loop, mul(bow, RY(i/n*2*P+off), RZ(tilt+Math.sin(t*3+i)*.015), S(s)), satin, .3, .22);
+      draw(G.ball, mul(bow, T(0,.1,0), S(.12,.1,.12)), satin, .3, .22);
+    }
+    gl.enable(gl.BLEND); gl.depthMask(false);
+    if (on > 0) { gl.blendFunc(gl.ONE, gl.ONE); draw(G.cone, mul(g, T(0,1.1,0), S(1,3.2,1)), [1,1,1], 0, 0, 0, 6); }
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.useProgram(snow.p); gl.disableVertexAttribArray(1); gl.bindBuffer(gl.ARRAY_BUFFER, snowB); attr(snow.a.aS, 4, 0, 0);
+    gl.uniformMatrix4fv(snow.u.uVP, false, vp); gl.uniform1f(snow.u.uTime, t); gl.uniform1f(snow.u.uPx, cv.height*f*.8); gl.drawArrays(gl.POINTS, 0, SN);
+    if (mag >= 0 && mag < 5.2) {
+      gl.disable(gl.DEPTH_TEST); gl.useProgram(magic.p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, magB); attr(magic.a.aS, 4, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, tgtB); attr(magic.a.aT, 2, 0, 0);
+      gl.uniform1f(magic.u.uT, mag); gl.uniform1f(magic.u.uPx, q*clamp(W/480, 1, 1.5)); gl.uniform1f(magic.u.uA, asp); gl.uniform2fv(magic.u.uO, origin); gl.drawArrays(gl.POINTS, 0, MN);
+    }
+    gl.depthMask(true);
+    requestAnimationFrame(frame);
+  }
+
+  // Convierte un dibujo en destinos para las partículas
+  const spell = paint => {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), k = Math.min(W, 640)/600; c.width = W; c.height = H;
+    x.fillStyle = x.strokeStyle = '#fff'; x.textAlign = 'center'; x.lineCap = 'round'; x.translate(W/2, H*.34); x.scale(k, k); paint(x);
+    const d = x.getImageData(0, 0, W, H).data, pts = [];
+    for (let y = 0; y < H; y += 2) for (let i = 0; i < W; i += 2) if (d[(y*W+i)*4+3] > 120) pts.push([i/W*2-1, 1-y/H*2]);
+    const out = new Float32Array(MN*2);
+    if (pts.length) for (let i = 0; i < MN; i++) { const p = pts[Math.random()*pts.length|0]; out[i*2] = p[0]+(Math.random()-.5)*1.5/W; out[i*2+1] = p[1]+(Math.random()-.5)*1.5/H; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, tgtB); gl.bufferData(gl.ARRAY_BUFFER, out, gl.DYNAMIC_DRAW); mag = 0;
+  };
+  const heartPath = (x, s, cy) => { x.beginPath(); for (let a = 0; a <= 6.3; a += .05) x.lineTo(16*Math.sin(a)**3*s, cy-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*s); x.closePath(); };
+  const mouth = () => { const w = [0,1.1,0,1], o = [0,1,3].map(r => w.reduce((s, v, k) => s+vp[k*4+r]*v, 0)); origin = [o[0]/o[2], o[1]/o[2]]; };
+  addEventListener('resize', size); size();
+  addEventListener('pointermove', e => { mx = e.clientX/W*2-1; my = 1-e.clientY/H*2; });
+  requestAnimationFrame(frame);
+  return {
+    card: false,
+    open() { opened = 0; },
+    jump() { opened = 3; },
+    name() { mouth(); spell(x => { x.font = '700 230px "Oleo Script Swash Caps",cursive'; x.fillText(NOMBRE, 0, 40, 540); heartPath(x, 3.4, 130); x.fill(); }); },
+    yes() { mouth(); spell(x => { heartPath(x, 14.5, 30); x.lineWidth = 15; x.stroke(); x.font = '800 170px Nunito,sans-serif'; x.fillText('¡Sí!', 0, 58); }); }
+  };
+};
+try { scene = makeScene(); if (scene) root.classList.add('gl'); } catch (e) { console.error(e); $('gl').hidden = true; }
+
+// ————— Cajita de música: Noche de paz —————
+let sound = true, ac, out;
+const ping = (n, t, v, len = 1.6) => { for (const [k, g] of [[1,1],[2,.28],[4.02,.1]]) { const o = ac.createOscillator(), a = ac.createGain(); o.frequency.value = 440*2**((n-69)/12)*k; a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(v*g,t+.008); a.gain.exponentialRampToValueAtTime(.0001,t+len/k**.4); o.connect(a).connect(out); o.start(t); o.stop(t+len+.1); } };
+const play = () => {
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = sound ? 1 : 0; out.connect(ac.destination);
+    const dl = ac.createDelay(1), fb = ac.createGain(); dl.delayTime.value = .31; fb.gain.value = .28; out.connect(dl); dl.connect(fb); fb.connect(dl); fb.connect(ac.destination);
+    const t0 = ac.currentTime, e = .25;
+    [72,76,79,83,84,88,91,95,96].forEach((n, i) => ping(n, t0+.5+i*.06, .05));
+    let t = t0+1.7;
+    const a = [[79,3],[81,1],[79,2],[76,6]], b = [[81,4],[81,2],[84,3],[83,1],[81,2]];
+    for (const [n, l] of [...a,...a,[86,4],[86,2],[83,6],[84,4],[84,2],[79,6],...b,...a,...b,...a,[86,4],[86,2],[89,3],[86,1],[83,2],[84,6],[88,6],[84,2],[79,2],[76,2],[79,3],[77,1],[74,2],[72,12]]) { ping(n, t, .13); t += l*e; }
+    [...'CCCCGGCCFFCCFFCCGGCCCGCC'].forEach((c, i) => ({C:[48,55,64], G:[43,55,62], F:[41,57,60]})[c].forEach((n, j) => ping(n+12, t0+1.7+(i*6+j*2)*e, .035, 1.2)));
+  } catch {}
+};
+$('sound').onclick = () => { sound = !sound; $('sound').textContent = 'Música: ' + (sound ? 'sí' : 'no'); if (out) out.gain.value = sound ? 1 : 0; };
+
+// ————— Tarjeta, calendario y respuesta —————
+const tilt = $('tilt'), card = $('card'), now = new Date(), first = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+let st = {step: 0, day: null, m: 0}, busy = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const move = (k, o) => !card.animate ? Promise.resolve() : card.animate(k, {fill: 'both', ...o}).finished.catch(() => {});
+const cap = s => s[0].toUpperCase()+s.slice(1), fmt = o => new Date(...st.day).toLocaleDateString('es', o);
+const long = () => fmt({weekday: 'long'}) + ' ' + fmt({day: 'numeric', month: 'long'});
+const message = () => `¡Sí! Acepto tu invitación a salir a comer 💕 Me gustaría el ${long()}, en ${LUGAR.replace(/^tu /, 'mi ')}.`;
+const calendar = () => {
+  const a = new Date(first.getFullYear(), first.getMonth()+st.m, 1), y = a.getFullYear(), m = a.getMonth();
+  $('month').textContent = cap(a.toLocaleDateString('es', {month: 'long', year: 'numeric'}));
+  $('prev').disabled = st.m === 0; $('next').disabled = st.m === 11;
+  let h = [...'LMXJVSD'].map(d => `<span aria-hidden="true">${d}</span>`).join('') + '<i></i>'.repeat((a.getDay()+6)%7);
+  for (let d = 1, n = new Date(y, m+1, 0).getDate(); d <= n; d++) h += `<button data-d="${d}" aria-pressed="${!!st.day && st.day.join() === [y,m,d].join()}" ${new Date(y,m,d) < first ? 'disabled' : ''}>${d}</button>`;
+  $('days').innerHTML = h;
+  $('days').onclick = e => { const d = e.target.dataset.d; if (d) { st.day = [y,m,+d]; calendar(); $('days').querySelector(`[data-d="${d}"]`).focus(); } };
+  $('ok').disabled = !st.day; $('ok').textContent = st.day ? cap(long()) + ', ¡sí!' : 'Elige un día';
+};
+const set = (n, focus = true) => {
+  st.step = n; tilt.classList.add('on'); $('closed').hidden = true; if (scene) scene.card = true;
+  for (const i of [1,2,3]) $('s'+i).hidden = i !== n;
+  $('no').hidden = n !== 1;
+  if (n === 2) calendar();
+  if (n === 3) {
+    $('dw').textContent = cap(fmt({weekday: 'long'})); $('dn').textContent = st.day[2]; $('dm').textContent = 'de ' + fmt({month: 'long'});
+    $('wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`; $('note').textContent = 'Envíame el mensaje para que me llegue tu respuesta.';
+  }
+  if (focus) { $('s'+n).querySelector('h2').focus({preventScroll: true}); scrollTo(0, 0); }
+};
+const rise = () => move([
+  {transform: 'translateY(34vh) scale(.06) rotateX(-80deg) rotateZ(-16deg)', opacity: 0},
+  {transform: 'translateY(-7vh) scale(.8) rotateX(28deg) rotateZ(5deg)', opacity: 1, offset: .5, easing: 'ease-in-out'},
+  {transform: 'translateY(1vh) scale(1.03) rotateX(-7deg) rotateZ(-1deg)', opacity: 1, offset: .78, easing: 'ease-in-out'},
+  {transform: 'none', opacity: 1}], {duration: 1500, easing: 'cubic-bezier(.2,.7,.3,1)'});
+const once = f => async () => { if (busy) return; busy = true; try { await f(); } finally { busy = false; } };
+const flip = n => once(async () => {
+  await move([{transform: 'none'}, {transform: 'rotateY(90deg) scale(.92)'}], {duration: 260, easing: 'ease-in'}); set(n);
+  await move([{transform: 'rotateY(-90deg) scale(.92)'}, {transform: 'rotateY(9deg)', offset: .7}, {transform: 'none'}], {duration: 620, easing: 'ease-out'});
+});
+$('closed').onclick = once(async () => {
+  play(); $('closed').classList.add('go'); scene?.open(); await wait(480);
+  if (scene) { scene.name(); await wait(3550); }
+  set(1); await rise();
+});
+// El "No" aparece en otro lado cada vez que intentan tocarlo
+const no = $('no'), dodge = (px, py) => {
+  const from = no.getBoundingClientRect(); px ??= from.left+from.width/2; py ??= from.top+from.height/2;
+  if (!no.classList.contains('out')) { no.before(document.createElement('span')); no.classList.add('out'); document.body.append(no); }   // el hueco queda vacío: el Sí nunca se mete bajo el dedo
+  const w = no.offsetWidth, h = no.offsetHeight, taken = [$('go'), $('sound')].map(b => b.getBoundingClientRect()); let best, top = -1;
+  for (let i = 0; i < 40; i++) {
+    const x = 10+Math.random()*(innerWidth-w-20), y = 10+Math.random()*(innerHeight-h-20);
+    if (taken.some(b => x < b.right+10 && x+w > b.left-10 && y < b.bottom+10 && y+h > b.top-10)) continue;
+    const far = Math.min(Math.hypot(x+w/2-px, y+h/2-py), 260)+Math.random()*60; if (far > top) { top = far; best = [x, y]; }
+  }
+  if (best) { no.style.left = best[0]+'px'; no.style.top = best[1]+'px'; }
+  no.animate?.([{transform: 'scale(.2) rotate(-14deg)', opacity: 0}, {transform: 'scale(1.12) rotate(4deg)', opacity: 1, offset: .6}, {transform: 'none'}], {duration: 280, easing: 'ease-out'});
+};
+no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(e.clientX, e.clientY); });
+no.addEventListener('pointerdown', e => { e.preventDefault(); dodge(e.clientX, e.clientY); });
+no.addEventListener('touchstart', e => e.preventDefault(), {passive: false});
+// El "Sí" solo vale si el toque empezó en el "Sí"
+let onYes = false;
+addEventListener('pointerdown', e => { onYes = e.target === $('go'); }, true);
+$('ask').addEventListener('click', e => { if (e.detail && !onYes) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+no.onclick = () => dodge();
+addEventListener('resize', () => { if (no.classList.contains('out') && !no.hidden) dodge(); });
+$('go').addEventListener('click', () => { if (!busy) no.hidden = true; });
+$('go').onclick = flip(2); $('back').onclick = flip(2);
+$('prev').onclick = () => { st.m--; calendar(); }; $('next').onclick = () => { st.m++; calendar(); };
+$('ok').onclick = once(async () => {
+  if (scene) {
+    await move([{transform: 'none', opacity: 1}, {transform: 'translateY(-3vh) scale(1.04)', opacity: 1, offset: .3}, {transform: 'translateY(36vh) scale(.05) rotateZ(20deg)', opacity: 0}], {duration: 620, easing: 'ease-in'});
+    tilt.classList.remove('on'); scene.card = false; if (ac) [84,88,91,96,100].forEach((n, i) => ping(n, ac.currentTime+i*.08, .07)); scene.yes(); await wait(3550);
+  }
+  set(3); await rise();
+});
+$('copy').onclick = async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(message()); ok = true; } catch {
+    const t = document.createElement('textarea'); t.value = message(); document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch {} t.remove();
+  }
+  $('note').textContent = ok ? 'Copiado. Ahora pégalo en nuestro chat.' : message();
+};
+addEventListener('pointermove', e => {
+  const x = e.clientX/innerWidth, y = e.clientY/innerHeight;
+  tilt.style.setProperty('--ry', (x-.5)*9+'deg'); tilt.style.setProperty('--rx', (.5-y)*7+'deg'); tilt.style.setProperty('--gx', x*100+'%'); tilt.style.setProperty('--gy', y*100+'%');
+});
+const hot = window.claude?.hot, start = d => { if (d?.step) { st = {...st, ...d}; scene?.jump(); set(st.step, false); } };
+hot?.snapshot?.(() => st); hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
