@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Un regalo para Maca</title>
+<title>De Benjamín para Makita</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leppes.github.io/para-maca/">
+<meta property="og:title" content="De Benjamín para Makita 🎁">
+<meta property="og:description" content="Un regalo con candado. Se abre a las 12.">
+<meta property="og:image" content="https://leppes.github.io/para-maca/regalo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regalo rosado con candado: De Benjamín para Makita">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Tarjeta de Navidad animada en 3D con un regalo rosado que se abre al tocarlo. Miles de luces escriben un nombre en el cielo y aparece una invitación a comer; quien la recibe elige el día en un calendario y responde por WhatsApp. Paisaje nevado en tonos rosados con pinos, una muñeca en un convertible rosado, corazones y bola de espejos. Christmas card, invitación, gift box.">
 <meta name="theme-color" content="#7b1f50">
 <script>document.documentElement.className='js'</script>
@@ -31,6 +41,7 @@ button,.btn{font:800 17px/1.2 Nunito,system-ui,sans-serif;min-height:50px;border
 @keyframes word{from{opacity:0;transform:translateY(34px) rotate(7deg) scale(.7)}}
 #hint{background:var(--hot);border-radius:25px;padding:13px 26px;font-weight:800;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{transform:translateY(-7px) scale(1.04)}}
+#hint svg{width:20px;height:22px;vertical-align:-4px;margin-right:8px}#hint{font-variant-numeric:tabular-nums}
 #closed.go{pointer-events:none}
 #closed.go>*{animation:none;opacity:0;transform:translateY(-20px);transition:.35s}
 @media(max-width:600px){.js #closed{padding-bottom:84px}}
@@ -90,7 +101,7 @@ html:not(.js) :is(#sound,.need){display:none}
 <button id="closed" aria-label="Maca, tengo algo para ti. Abrir el regalo">
   <h1><span style="--i:0">Maca,</span> <span style="--i:1">tengo</span> <span style="--i:2">algo</span> <span style="--i:3">para</span> <span style="--i:4">ti</span></h1>
   <svg id="flat" viewBox="0 0 240 220" aria-hidden="true"><path d="M25 90H215V205Q215 215 205 215H35Q25 215 25 205Z" fill="#f0628f"/><path d="M102 90H138V215H102Z" fill="#fff0ea"/><path d="M120 58C80 0 30 14 46 46C54 62 92 64 120 58C160 0 210 14 194 46C186 62 148 64 120 58Z" fill="#fff0ea"/><rect x="14" y="56" width="212" height="40" rx="9" fill="#ff86aa"/><path d="M102 56H138V96H102Z" fill="#fff"/></svg>
-  <span id="hint">Toca el regalo</span>
+  <span id="hint"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M5 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#ffe0a8" stroke-width="2.6"/><rect x="2" y="9.500" width="16" height="12" rx="3.500" fill="#ffc85c"/><path d="M10 18.300C7 16 6.600 15 6.600 14C6.600 12.300 9 12 10 13.500C11 12 13.400 12.300 13.400 14C13.400 15 13 16 10 18.300Z" fill="#c21f66"/></svg><span>Toca el regalo</span></span>
 </button>
 
 <main>
@@ -156,6 +167,9 @@ html:not(.js) :is(#sound,.need){display:none}
 const NOMBRE = 'Maca';
 const LUGAR = 'tu lugar favorito';   // ejemplo: 'el Sushi Kai'
 const WHATSAPP = '56986999019';                 // tu número con código de país, solo dígitos. Vacío = ella elige el chat
+const ABRE = '2026-12-25T00:00:00-03:00';   // cuándo se abre el candado (hora de Chile). Vacío = sin candado
+const HORA = 'a las 12';                    // cómo se lee en la tarjeta
+// Para probarla antes de la hora, agrega ?ver al final del link
 
 const $ = id => document.getElementById(id), root = document.documentElement;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { x = clamp((x-a)/(b-a)); return x*x*(3-2*x); };
@@ -374,7 +388,7 @@ const makeScene = () => {
   const hearts = [[-1.25,2.55,-.6,.17,0],[1.3,2.35,-.3,.13,2],[-1.05,1.75,.5,.085,4],[1.15,1.55,.7,.075,1],[-2.7,2.3,-1,.2,3],[2.8,2.6,-1.2,.19,5]];
   const shadows = new Float32Array(45); [[0,0,1.25], ...balls.map(b => [b[0],b[2],b[3]*1.25]), [.95,1.12,.16], ...trees.slice(0,7).map(t => [t[0],t[1],t[2]*.85])].forEach((s, i) => shadows.set(s, i*3));
 
-  let W = 0, H = 0, q = Math.min(devicePixelRatio || 1, 2), vp, opened = -1, mag = -1, origin = [0,-.3], mx = 0, my = 0, tx = 0, ty = 0, lift = 0, time = 0, last = 0, prev = 0, slow = 0;
+  let W = 0, H = 0, q = Math.min(devicePixelRatio || 1, 2), vp, opened = -1, mag = -1, origin = [0,-.3], mx = 0, my = 0, tx = 0, ty = 0, lift = 0, time = 0, last = 0, prev = 0, slow = 0, held = false, drop = 9, nudge = 9;
   const size = () => { W = innerWidth; H = innerHeight; cv.width = W*q; cv.height = H*q; };
   const attr = (loc, n, stride, off) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, stride, off); };
   let bound = null;
@@ -439,7 +453,7 @@ const makeScene = () => {
     const dt = clamp((now-last)/1000, 0, .05);
     if (last && now-last < 200) { slow += now-last > 26 ? 1 : -.5; slow = Math.max(slow, 0); if (slow > 45 && q > .9) { q *= .78; slow = 0; size(); } }
     last = now; time += dt; const t = time+2;
-    const real = clamp((now-prev)/1000, 0, 1); prev = now; if (opened >= 0) opened += real; if (mag >= 0) mag += real;
+    const real = clamp((now-prev)/1000, 0, 1); prev = now; if (opened >= 0) opened += real; if (mag >= 0) mag += real; if (!held) drop += real; nudge += real;
     tx += (mx-tx)*Math.min(1, dt*4); ty += (my-ty)*Math.min(1, dt*4);
     lift += ((scene?.card ? 1 : 0)-lift)*Math.min(1, dt*2.2);
     const asp = W/H, fov = .61, tf = Math.tan(fov/2), intro = 1-(1-clamp(time/2.4))**3;
@@ -472,11 +486,17 @@ const makeScene = () => {
     if (opened < 0) { const h = (t%3.4)/.75; if (h < 1) { hop = Math.sin(h*P)*.2; sq = -Math.cos(h*2*P)*.07*Math.sin(h*P); } }
     else if (opened < .45) sq = -.2*Math.sin(opened/.45*P*.5)+Math.sin(opened*60)*.012;
     else sq = .22*Math.exp(-(opened-.45)*5)*Math.cos((opened-.45)*17);
-    const g = mul(T(0,hop,0), RY(-.5+Math.sin(t*.55)*.12+tx*.22+(opened > 0 && opened < .45 ? Math.sin(opened*55)*.05 : 0)), S(1-sq*.5, 1+sq, 1-sq*.5));
+    const no = Math.sin(nudge*42)*Math.exp(-nudge*5), lk = held ? 1 : 1-smooth(.2, .8, drop);
+    const g = mul(T(0,hop,0), RZ(no*.035), RY(-.5+Math.sin(t*.55)*.12+tx*.22+(opened > 0 && opened < .45 ? Math.sin(opened*55)*.05 : 0)), S(1-sq*.5, 1+sq, 1-sq*.5));
     ride(t);
     const base = mul(g, T(0,.55,0));
     draw(G.base, base, pink, .12, .3, 0, 1); draw(G.band, base, satin, .25, .3); draw(G.band, mul(base, RY(P/2)), satin, .25, .3);
-    draw(G.tag, mul(g, T(-.36,.56,.80), RZ(.13+Math.sin(t*1.3)*.03), S(.74,.37,1)), [1,1,1], 0, .9, 0, 2);
+    draw(G.tag, mul(g, T(-.36,.56-.25*lk,.80), RZ(.13+Math.sin(t*1.3)*.03), S(.74,.37,1)), [1,1,1], 0, .9, 0, 2);
+    if (held || drop < 1.3) {   // candado: al llegar la hora se suelta y cae
+      const p = held ? 0 : drop, l = mul(g, T(0,.80+p*1.1-p*p*3.2,.87+p*.9), RZ(no*.35+Math.sin(t*2.1)*.03*lk+p*1.4)), oro = [1,.76,.36];
+      draw(G.ring, mul(l, T(0,.19,0), RY(Math.min(p*5, 1)), S(.19,.25,.19)), [1,.88,.72], .9, .12);
+      draw(G.base, mul(l, S(.34,.36,.12)), oro, .75, .18); draw(G.heart, mul(l, T(0,0,.09), S(.095,.095,.05)), rose, .2, .15);
+    }
     if (on > 0) draw(G.light, mul(g, T(0,1.105,0)), [1,.80,.76], 0, 1, 1);
     const o = Math.max(opened-.45, 0);
     if (o < 1.6) {
@@ -518,6 +538,8 @@ const makeScene = () => {
   return {
     card: false,
     open() { opened = 0; },
+    lock(v) { if (held && !v) drop = 0; held = v; },
+    nope() { nudge = 0; },
     jump() { opened = 3; },
     name() { mouth(); spell(x => { x.font = '700 230px "Oleo Script Swash Caps",cursive'; x.fillText(NOMBRE, 0, 40, 540); heartPath(x, 3.4, 130); x.fill(); }); },
     yes() { mouth(); spell(x => { heartPath(x, 14.5, 30); x.lineWidth = 15; x.stroke(); x.font = '800 170px Nunito,sans-serif'; x.fillText('¡Sí!', 0, 58); }); }
@@ -581,11 +603,34 @@ const flip = n => once(async () => {
   await move([{transform: 'none'}, {transform: 'rotateY(90deg) scale(.92)'}], {duration: 260, easing: 'ease-in'}); set(n);
   await move([{transform: 'rotateY(-90deg) scale(.92)'}, {transform: 'rotateY(9deg)', offset: .7}, {transform: 'none'}], {duration: 620, easing: 'ease-out'});
 });
-$('closed').onclick = once(async () => {
+// Candado con cuenta regresiva; usa la hora del servidor si se puede, para que no sirva cambiar la del celular
+const opensAt = ABRE && !/[?&]ver\b/.test(location.search) ? Date.parse(ABRE) : 0, label = $('closed').getAttribute('aria-label');
+let skew = 0, shut = null, told = 0, timer;
+const left = () => opensAt-Date.now()-skew;
+const tick = () => {
+  clearTimeout(timer); const ms = left(), was = shut; shut = ms > 0;
+  if (shut) {
+    const s = Math.ceil(ms/1000), two = n => String(n).padStart(2, '0');
+    $('hint').lastElementChild.textContent = `${Date.now() < told ? '¡Todavía no! Faltan' : `Se abre ${HORA} ·`} ${two(s/3600|0)}:${two((s/60|0)%60)}:${two(s%60)}`;
+    timer = setTimeout(tick, ms%1000+15);
+  }
+  if (shut === was) return;
+  scene?.lock(shut); $('hint').firstElementChild.style.display = shut ? '' : 'none';
+  $('closed').setAttribute('aria-label', shut ? `Maca, tengo algo para ti. El regalo tiene candado y se abre ${HORA}` : label);
+  if (!shut) $('hint').lastElementChild.textContent = 'Toca el regalo';
+};
+tick();
+if (shut && location.protocol !== 'file:') fetch(location.href, {method: 'HEAD', cache: 'no-store'}).then(r => { const d = Date.parse(r.headers.get('date')); if (d) skew = d-Date.now(); }).catch(() => {});
+addEventListener('visibilitychange', () => { if (shut) tick(); });
+const reveal = once(async () => {
   play(); $('closed').classList.add('go'); scene?.open(); await wait(480);
   if (scene) { scene.name(); await wait(3550); }
   set(1); await rise();
 });
+$('closed').onclick = () => {
+  if (left() <= 0) { if (shut) tick(); return reveal(); }
+  told = Date.now()+2200; scene?.nope(); tick(); $('hint').animate?.([-9,8,-6,4,0].map(x => ({transform: `translateX(${x}px)`})), {duration: 380});
+};
 // El "No" aparece en otro lado cada vez que intentan tocarlo
 const no = $('no'), dodge = (px, py) => {
   const from = no.getBoundingClientRect(); px ??= from.left+from.width/2; py ??= from.top+from.height/2;
@@ -629,7 +674,7 @@ addEventListener('pointermove', e => {
   const x = e.clientX/innerWidth, y = e.clientY/innerHeight;
   tilt.style.setProperty('--ry', (x-.5)*9+'deg'); tilt.style.setProperty('--rx', (.5-y)*7+'deg'); tilt.style.setProperty('--gx', x*100+'%'); tilt.style.setProperty('--gy', y*100+'%');
 });
-const hot = window.claude?.hot, start = d => { if (d?.step) { st = {...st, ...d}; scene?.jump(); set(st.step, false); } };
+const hot = window.claude?.hot, start = d => { if (d?.step && !shut) { st = {...st, ...d}; scene?.jump(); set(st.step, false); } };
 hot?.snapshot?.(() => st); hot?.ready ? hot.ready(start) : start(hot?.data);
 }
 </script>
