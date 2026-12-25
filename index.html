@@ -181,6 +181,7 @@ html:not(.js) :is(#sound,.need){display:none}
 {
 // ————— Lo que puedes personalizar —————
 const NOMBRE = 'Maca';
+const OCUPADO = ['2027-01-07', '2027-01-18'];   // desde y hasta (incluidos): días que no se pueden elegir
 const LUGAR = 'tu lugar favorito';   // ejemplo: 'el Sushi Kai'
 const WHATSAPP = '56986999019';                 // tu número con código de país, solo dígitos. Vacío = ella elige el chat
 const ABRE = '2026-12-25T00:00:00-03:00';   // cuándo se abre el candado (hora de Chile). Vacío = sin candado
@@ -588,12 +589,13 @@ const move = (k, o) => !card.animate ? Promise.resolve() : card.animate(k, {fill
 const cap = s => s[0].toUpperCase()+s.slice(1), fmt = o => new Date(...st.day).toLocaleDateString('es', o);
 const long = () => fmt({weekday: 'long'}) + ' ' + fmt({day: 'numeric', month: 'long'});
 const message = () => `¡Sí! Acepto tu invitación a salir a comer 💕 Me gustaría el ${long()}, en ${LUGAR.replace(/^tu /, 'mi ')}.`;
+const busyDay = (y, m, d) => { const s = `${y}-${String(m+1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; return s >= OCUPADO[0] && s <= OCUPADO[1]; };
 const calendar = () => {
   const a = new Date(first.getFullYear(), first.getMonth()+st.m, 1), y = a.getFullYear(), m = a.getMonth();
   $('month').textContent = cap(a.toLocaleDateString('es', {month: 'long', year: 'numeric'}));
   $('prev').disabled = st.m === 0; $('next').disabled = st.m === 11;
   let h = [...'LMXJVSD'].map(d => `<span aria-hidden="true">${d}</span>`).join('') + '<i></i>'.repeat((a.getDay()+6)%7);
-  for (let d = 1, n = new Date(y, m+1, 0).getDate(); d <= n; d++) h += `<button data-d="${d}" aria-pressed="${!!st.day && st.day.join() === [y,m,d].join()}" ${new Date(y,m,d) < first ? 'disabled' : ''}>${d}</button>`;
+  for (let d = 1, n = new Date(y, m+1, 0).getDate(); d <= n; d++) h += `<button data-d="${d}" aria-pressed="${!!st.day && st.day.join() === [y,m,d].join()}" ${new Date(y,m,d) < first || busyDay(y,m,d) ? 'disabled' : ''}>${d}</button>`;
   $('days').innerHTML = h;
   $('days').onclick = e => { const d = e.target.dataset.d; if (d) { st.day = [y,m,+d]; calendar(); $('days').querySelector(`[data-d="${d}"]`).focus(); } };
   $('ok').disabled = !st.day; $('ok').textContent = st.day ? cap(long()) + ', ¡sí!' : 'Elige un día';
